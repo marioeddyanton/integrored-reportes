@@ -3,542 +3,595 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reporte Financiero — Integrored | Jun S4 2026</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Integrored · Dashboard Financiero · Jun S4 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 15px; }
   body {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Archivo', sans-serif;
     background: #F5F0EB;
     color: #1A1A1A;
-    font-size: 15px;
-    line-height: 1.4;
+    min-width: 320px;
+    line-height: 1.5;
   }
-  .container { max-width: 1200px; margin: 0 auto; padding: 20px 16px; }
+  .page-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+  .text-red { color: #C0392B; }
+  .text-green { color: #1E8E4E; }
+  .text-muted { color: #8A7E76; }
+  .text-secondary { color: #4A413E; }
+  .fw-400 { font-weight: 400; }
+  .fw-500 { font-weight: 500; }
+  .fw-600 { font-weight: 600; }
+  .fw-700 { font-weight: 700; }
 
   /* HEADER */
   .header {
-    background: #1A1A1A;
-    color: #fff;
-    padding: 28px 32px 24px;
-    border-radius: 8px;
-    margin-bottom: 20px;
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
     display: flex;
-    justify-content: space-between;
-    align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
-  }
-  .header-logo { display: flex; flex-direction: column; gap: 2px; }
-  .logo-text { font-size: 42px; font-weight: 800; color: #C0392B; letter-spacing: 2px; line-height: 1; }
-  .logo-sub { font-size: 13px; font-weight: 400; color: #aaa; letter-spacing: 3px; text-transform: uppercase; }
-  .header-meta { text-align: right; }
-  .header-meta .fecha { font-size: 14px; color: #ccc; font-weight: 400; }
-  .header-meta .semana { font-size: 28px; font-weight: 700; color: #fff; }
-
-  /* SEMÁFOROS */
-  .semaforos {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-  .semaforo-card {
-    background: #fff;
-    border-radius: 8px;
-    padding: 18px 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    display: flex;
     align-items: center;
-    gap: 14px;
+    justify-content: space-between;
+    gap: 16px;
   }
-  .sem-dot {
-    width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
-  }
-  .sem-dot.verde { background: #27AE60; box-shadow: 0 0 8px rgba(39,174,96,0.5); }
-  .sem-dot.amarillo { background: #F39C12; box-shadow: 0 0 8px rgba(243,156,18,0.5); }
-  .sem-dot.rojo { background: #E74C3C; box-shadow: 0 0 8px rgba(231,76,60,0.5); }
-  .sem-label { font-size: 13px; color: #4A4A4A; text-transform: uppercase; letter-spacing: 1px; }
-  .sem-estado { font-size: 18px; font-weight: 700; }
-  .sem-estado.verde { color: #27AE60; }
-  .sem-estado.amarillo { color: #F39C12; }
-  .sem-estado.rojo { color: #E74C3C; }
-
-  /* SECTION HEADERS */
-  .section-title {
-    font-size: 20px;
+  .header-left {}
+  .logo {
+    font-size: 28px;
     font-weight: 700;
     color: #C0392B;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    border-left: 4px solid #C0392B;
-    padding-left: 12px;
-    margin-bottom: 14px;
-    margin-top: 28px;
+    letter-spacing: -0.5px;
+    line-height: 1;
   }
-  .subsection-title {
-    font-size: 14px;
+  .header-subtitle {
+    font-size: 13px;
+    font-weight: 500;
+    color: #4A413E;
+    margin-top: 4px;
+  }
+  .header-date {
+    font-size: 12px;
+    color: #8A7E76;
+    margin-top: 4px;
+  }
+  .semaforo-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
     font-weight: 600;
-    color: #4A4A4A;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin-bottom: 10px;
-    margin-top: 18px;
+    border: 1.5px solid;
   }
+  .pill-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .pill-verde { border-color: #1E8E4E; color: #1E8E4E; background: rgba(30,142,78,0.07); }
+  .pill-verde .pill-dot { background: #1E8E4E; }
+  .pill-amarillo { border-color: #F39C12; color: #c07d0a; background: rgba(243,156,18,0.09); }
+  .pill-amarillo .pill-dot { background: #F39C12; }
+  .pill-rojo { border-color: #C0392B; color: #C0392B; background: rgba(192,57,43,0.08); }
+  .pill-rojo .pill-dot { background: #C0392B; }
 
-  /* KPI CARDS */
+  /* SECTION TITLE */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: #8A7E76;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-top: 4px;
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1A1A1A;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid rgba(192,57,43,0.18);
+  }
+  .section-wrap { margin-bottom: 28px; }
+
+  /* KPI GRID */
   .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 18px;
+    gap: 16px;
+    margin-bottom: 16px;
   }
   .kpi-card {
-    background: #fff;
-    border-radius: 8px;
-    padding: 18px 16px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    background: linear-gradient(180deg, #CE4536, #B0331F);
+    border-radius: 16px;
+    padding: 22px 20px 18px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 4px 16px rgba(192,57,43,0.18);
   }
-  .kpi-label { font-size: 12px; color: #4A4A4A; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
-  .kpi-value { font-size: 24px; font-weight: 800; color: #1A1A1A; }
-  .kpi-value.negativo { color: #E74C3C; }
-  .kpi-value.positivo { color: #27AE60; }
-  .kpi-sub { font-size: 12px; color: #4A4A4A; margin-top: 4px; }
+  .kpi-card.kpi-dark {
+    background: linear-gradient(160deg, #201A18, #34221E);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.22);
+  }
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    opacity: 0.78;
+  }
+  .kpi-value {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-top: 6px;
+    word-break: break-word;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    opacity: 0.65;
+    margin-top: 4px;
+  }
+
+  /* CARDS */
+  .card {
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 22px 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: #4A413E;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(192,57,43,0.15);
+  }
+
+  /* PROJECTED CARD */
+  .proj-card {
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  }
+  .proj-card.neg { background: linear-gradient(180deg, #CE4536, #B0331F); color: #fff; }
+  .proj-card.pos { background: linear-gradient(180deg, #43B36A, #1E8E4E); color: #fff; }
+  .proj-card-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.78;
+    margin-bottom: 10px;
+  }
+  .proj-card-value {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .proj-card-sub {
+    font-size: 12px;
+    opacity: 0.72;
+  }
+
+  /* 2-COL GRID */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
 
   /* TABLES */
-  .table-wrap {
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    overflow: hidden;
-    margin-bottom: 14px;
+  .tbl-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
   }
-  .table-wrap.amarillo-bg { background: #FFFBF0; }
-  .table-wrap.rojo-bg { background: #FFF5F5; }
-  table { width: 100%; border-collapse: collapse; }
-  thead tr { background: #1A1A1A; color: #fff; }
-  thead th { padding: 10px 14px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; text-align: left; }
-  thead th:last-child { text-align: right; }
-  tbody tr { border-bottom: 1px solid #F0EBE8; }
-  tbody tr:last-child { border-bottom: none; }
-  tbody td { padding: 9px 14px; font-size: 14px; color: #1A1A1A; }
-  tbody td:last-child { text-align: right; font-weight: 600; }
-  .tfoot-row td { background: #1A1A1A; color: #fff; font-weight: 700; font-size: 15px; padding: 10px 14px; }
-  .tfoot-row td:last-child { text-align: right; }
-  .monto-negativo { color: #E74C3C; }
-  .monto-positivo { color: #27AE60; }
-
-  /* SALDO PROYECTADO */
-  .saldo-card {
-    border-radius: 8px;
-    padding: 22px 24px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 14px;
+  thead tr {
+    background: rgba(192,57,43,0.08);
   }
-  .saldo-card.positivo { background: #EAFAF1; border: 2px solid #27AE60; }
-  .saldo-card.negativo { background: #FFF5F5; border: 2px solid #E74C3C; }
-  .saldo-card-label { font-size: 16px; font-weight: 600; color: #4A4A4A; text-transform: uppercase; letter-spacing: 1px; }
-  .saldo-card-value { font-size: 36px; font-weight: 800; }
-  .saldo-card.positivo .saldo-card-value { color: #27AE60; }
-  .saldo-card.negativo .saldo-card-value { color: #E74C3C; }
-
-  /* BANNER VERDE */
-  .banner-verde {
-    background: #EAFAF1;
-    border: 2px solid #27AE60;
-    border-radius: 8px;
-    padding: 16px 20px;
-    color: #27AE60;
-    font-size: 16px;
+  thead th {
+    text-align: left;
+    padding: 9px 12px;
+    font-size: 11px;
     font-weight: 700;
-    text-align: center;
-    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #4A413E;
+    white-space: nowrap;
   }
-
-  /* P&L */
-  .pnl-table thead { }
-  .pnl-table tbody tr.highlight { background: #F5F0EB; }
-  .progress-bar-wrap { margin-top: 4px; background: #F0EBE8; border-radius: 4px; height: 6px; width: 120px; }
-  .progress-bar-fill { height: 6px; border-radius: 4px; background: #C0392B; }
-  .progress-bar-fill.verde { background: #27AE60; }
-
-  /* EFICIENCIA KPIs */
-  .efic-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 14px;
+  thead th:last-child { text-align: right; }
+  tbody tr:nth-child(even) { background: rgba(192,57,43,0.04); }
+  tbody td {
+    padding: 9px 12px;
+    color: #1A1A1A;
+    vertical-align: middle;
   }
-  .efic-card {
-    background: #fff;
-    border-radius: 8px;
-    padding: 16px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    text-align: center;
-  }
-  .efic-label { font-size: 12px; color: #4A4A4A; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
-  .efic-value { font-size: 30px; font-weight: 800; }
-  .efic-sub { font-size: 11px; color: #aaa; margin-top: 4px; }
-
-  /* TOP EGRESOS */
-  .egreso-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 14px;
-    border-bottom: 1px solid #F0EBE8;
-  }
-  .egreso-row:last-child { border-bottom: none; }
-  .egreso-concepto { flex: 1; font-size: 14px; color: #1A1A1A; }
-  .egreso-monto { font-size: 14px; font-weight: 700; color: #C0392B; width: 130px; text-align: right; }
-  .egreso-bar-wrap { width: 160px; background: #F0EBE8; border-radius: 4px; height: 8px; }
-  .egreso-bar-fill { height: 8px; border-radius: 4px; background: #C0392B; }
-
-  /* HISTÓRICO */
-  .historico-table tbody td { font-size: 13px; }
-  .trend-up { color: #27AE60; font-weight: 700; }
-  .trend-down { color: #E74C3C; font-weight: 700; }
-  .trend-neutral { color: #F39C12; font-weight: 700; }
-
-  /* BRECHA CARD */
-  .brecha-card {
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    padding: 20px 24px;
+  tbody td:last-child { text-align: right; font-weight: 500; }
+  .tbl-total {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 14px;
-    border-left: 6px solid #E74C3C;
+    padding: 10px 12px;
+    margin-top: 6px;
+    border-top: 1.5px solid rgba(192,57,43,0.18);
+    font-weight: 700;
+    font-size: 13px;
   }
-  .brecha-label { font-size: 15px; font-weight: 600; color: #4A4A4A; text-transform: uppercase; letter-spacing: 1px; }
-  .brecha-value { font-size: 34px; font-weight: 800; color: #E74C3C; }
 
-  /* ALERTAS */
-  .alertas-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  /* VENCIDOS TABLE */
+  .tbl-vencidos tbody tr { background: rgba(192,57,43,0.04); }
+  .tbl-vencidos tbody tr:nth-child(even) { background: rgba(192,57,43,0.08); }
+
+  /* PROGRESS BAR */
+  .prog-track {
+    background: rgba(192,57,43,0.12);
+    border-radius: 3px;
+    height: 6px;
+    width: 100%;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #D9695C, #C0392B);
+    transition: width 0.3s;
+  }
+  .prog-fill-green {
+    background: linear-gradient(90deg, #43B36A, #1E8E4E);
+  }
+
+  /* BANNER */
+  .banner-green {
+    background: rgba(30,142,78,0.1);
+    border: 1.5px solid #1E8E4E;
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: #1E8E4E;
+    font-weight: 600;
+    font-size: 13px;
+    text-align: center;
+  }
+  .banner-red {
+    background: rgba(192,57,43,0.08);
+    border: 1.5px solid #C0392B;
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: #C0392B;
+    font-weight: 600;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  /* ALERTA ITEMS */
+  .alerta-list { display: flex; flex-direction: column; gap: 10px; }
   .alerta-item {
     border-radius: 8px;
-    padding: 14px 18px;
-    font-size: 15px;
-    font-weight: 600;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 500;
     display: flex;
     align-items: flex-start;
     gap: 10px;
   }
-  .alerta-rojo { background: #FFF5F5; border: 1.5px solid #E74C3C; color: #C0392B; }
-  .alerta-amarillo { background: #FFFBF0; border: 1.5px solid #F39C12; color: #7D6008; }
-  .alerta-azul { background: #EBF5FB; border: 1.5px solid #2980B9; color: #1A5276; }
+  .alerta-critico {
+    background: rgba(192,57,43,0.1);
+    border-left: 3px solid #C0392B;
+    color: #1A1A1A;
+  }
+  .alerta-advertencia {
+    background: rgba(243,156,18,0.1);
+    border-left: 3px solid #F39C12;
+    color: #1A1A1A;
+  }
+  .alerta-info {
+    background: rgba(30,142,78,0.1);
+    border-left: 3px solid #1E8E4E;
+    color: #1A1A1A;
+  }
+
+  /* DARK SECTION */
+  .dark-section {
+    background: linear-gradient(160deg, #201A18, #34221E);
+    border-radius: 16px;
+    padding: 28px 28px 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.22);
+  }
+  .dark-section .section-title {
+    color: #fff;
+    border-bottom-color: rgba(255,255,255,0.12);
+  }
+  .dark-section table { color: #fff; }
+  .dark-section thead tr { background: rgba(255,255,255,0.08); }
+  .dark-section thead th { color: rgba(255,255,255,0.65); }
+  .dark-section tbody tr:nth-child(even) { background: rgba(255,255,255,0.05); }
+  .dark-section tbody td { color: rgba(255,255,255,0.88); }
+  .dark-section .tbl-total { border-top-color: rgba(255,255,255,0.15); color: #fff; }
+
+  .highlight-row td { border: 1.5px solid #C0392B !important; background: rgba(192,57,43,0.12) !important; font-weight: 600; }
+
+  /* DARK BRECHA CARD */
+  .brecha-card {
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 22px 24px;
+    text-align: center;
+    margin-bottom: 14px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .brecha-value { font-size: 32px; font-weight: 700; margin: 8px 0; }
+  .brecha-label { font-size: 11px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+  .brecha-sub { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+  /* DARK KPIS ROW */
+  .dark-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .dark-kpi {
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 20px 18px;
+    border: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+  }
+  .dark-kpi-label { font-size: 11px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: rgba(255,255,255,0.52); margin-bottom: 8px; }
+  .dark-kpi-value { font-size: 26px; font-weight: 700; color: #fff; }
+
+  /* TOP EGRESOS */
+  .top-egreso-item { margin-bottom: 12px; }
+  .top-egreso-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; font-size: 13px; }
+  .top-egreso-name { color: #4A413E; font-weight: 500; }
+  .top-egreso-amt { font-weight: 700; color: #C0392B; }
+
+  /* PNL TABLE */
+  .pnl-barra-col { min-width: 100px; }
+  .arrow-up { color: #1E8E4E; font-weight: 700; }
+  .arrow-down { color: #C0392B; font-weight: 700; }
+
+  /* SECTION BG */
+  .section-bg {
+    background: rgba(192,57,43,0.03);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+
+  /* RANKING BAR */
+  .ranking-item { margin-bottom: 14px; }
+  .ranking-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .ranking-name { font-size: 13px; font-weight: 500; color: #4A413E; }
+  .ranking-val { font-size: 13px; font-weight: 700; color: #C0392B; }
 
   /* FOOTER */
   .footer {
     background: #1A1A1A;
-    color: #888;
+    border-radius: 14px;
+    padding: 22px 28px;
     text-align: center;
-    padding: 16px;
-    border-radius: 8px;
-    font-size: 13px;
-    margin-top: 28px;
+    margin-top: 8px;
   }
-  .footer span { color: #C0392B; font-weight: 700; }
+  .footer-title { color: #fff; font-weight: 700; font-size: 14px; }
+  .footer-sub { color: #8A7E76; font-size: 12px; margin-top: 5px; }
+  .footer-sys { color: #5A5A5A; font-size: 11px; margin-top: 4px; }
 
-  /* DIVIDER */
-  .divider { height: 1px; background: #E0D8D0; margin: 10px 0; }
-
-  /* NO DATA */
-  .no-data { color: #aaa; font-style: italic; font-size: 13px; padding: 14px; text-align: center; }
-
-  @media (max-width: 768px) {
-    .semaforos { grid-template-columns: 1fr; }
+  /* RESPONSIVE */
+  @media (max-width: 1023px) {
     .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    .efic-grid { grid-template-columns: 1fr; }
-    .header { flex-direction: column; align-items: flex-start; }
-    .header-meta { text-align: left; }
-    .logo-text { font-size: 32px; }
-    .egreso-bar-wrap { display: none; }
+    .dark-kpi-row { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 767px) {
+    .page-wrap { padding: 16px; }
+    .header { padding: 20px 18px; }
+    .logo { font-size: 22px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .kpi-value { font-size: 17px; }
+    .two-col { grid-template-columns: 1fr; }
+    .dark-kpi-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .proj-card-value { font-size: 26px; }
+    .dark-section { padding: 20px 16px; }
+    .section-bg { padding: 16px; }
+    body { font-size: 13px; }
+    .card { padding: 16px 14px; }
+    .brecha-value { font-size: 24px; }
+    .dark-kpi-value { font-size: 20px; }
   }
   @media (max-width: 480px) {
-    .kpi-grid { grid-template-columns: 1fr; }
+    .semaforo-row { gap: 6px; }
+    .pill { font-size: 11px; padding: 4px 10px; }
+    .kpi-value { font-size: 15px; }
+    .dark-kpi-row { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
 <body>
-<div class="container">
+<div class="page-wrap">
 
   <!-- HEADER -->
   <div class="header">
-    <div class="header-logo">
-      <div class="logo-text">INTEGRORED</div>
-      <div class="logo-sub">Servicios de Agua · Reporte Financiero Ejecutivo</div>
+    <div class="header-left">
+      <div class="logo">INTEGRORED</div>
+      <div class="header-subtitle">Dashboard de Flujo de Caja y Rentabilidad</div>
+      <div class="header-date">domingo, 28 de junio de 2026 · Jun S4</div>
     </div>
-    <div class="header-meta">
-      <div class="fecha">sábado, 27 de junio de 2026</div>
-      <div class="semana">Jun 2026 · Semana S4</div>
-    </div>
-  </div>
-
-  <!-- SEMÁFOROS -->
-  <div class="semaforos">
-    <div class="semaforo-card">
-      <div class="sem-dot rojo"></div>
-      <div>
-        <div class="sem-label">Liquidez</div>
-        <div class="sem-estado rojo">CRÍTICA</div>
-      </div>
-    </div>
-    <div class="semaforo-card">
-      <div class="sem-dot rojo"></div>
-      <div>
-        <div class="sem-label">Revenue</div>
-        <div class="sem-estado rojo">MUY BAJO</div>
-      </div>
-    </div>
-    <div class="semaforo-card">
-      <div class="sem-dot rojo"></div>
-      <div>
-        <div class="sem-label">Pagos Vencidos</div>
-        <div class="sem-estado rojo">CON VENCIDOS</div>
-      </div>
+    <div class="semaforo-row">
+      <div class="pill pill-rojo"><span class="pill-dot"></span>Liquidez</div>
+      <div class="pill pill-rojo"><span class="pill-dot"></span>Revenue</div>
+      <div class="pill pill-rojo"><span class="pill-dot"></span>Vencidos</div>
     </div>
   </div>
 
   <!-- SECCIÓN 1 -->
-  <div class="section-title">Sección 1 — Visibilidad Semanal</div>
+  <div class="section-wrap">
+    <div class="section-title">SEMANA ACTUAL · JUN S4</div>
 
-  <!-- 1a. KPIs -->
-  <div class="kpi-grid">
-    <div class="kpi-card">
-      <div class="kpi-label">Saldo Actual</div>
-      <div class="kpi-value negativo">-$2,850,787.53</div>
-      <div class="kpi-sub">MXN · Inicio de semana</div>
+    <!-- KPI GRID -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Saldo Disponible</div>
+        <div class="kpi-value">-$89,799.00</div>
+        <div class="kpi-sub">MXN · Cierre semanal</div>
+      </div>
+      <div class="kpi-card" style="background: linear-gradient(160deg,#201A18,#34221E);">
+        <div class="kpi-label">Flujo Neto</div>
+        <div class="kpi-value" style="color:#E8837A;">-$89,799.00</div>
+        <div class="kpi-sub">MXN · Negativo esta semana</div>
+      </div>
+      <div class="kpi-card" style="background: linear-gradient(160deg,#201A18,#34221E);">
+        <div class="kpi-label">Días de Liquidez</div>
+        <div class="kpi-value" style="color:#E8837A;">-3 días</div>
+        <div class="kpi-sub">Crítico — menos de 7 días</div>
+      </div>
+      <div class="kpi-card" style="background: linear-gradient(160deg,#201A18,#34221E);">
+        <div class="kpi-label">Ratio de Cobertura</div>
+        <div class="kpi-value" style="color:#E8837A;">-0.46</div>
+        <div class="kpi-sub">Egresos superan ingresos</div>
+      </div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Flujo Neto Semana</div>
-      <div class="kpi-value negativo">-$89,799.00</div>
-      <div class="kpi-sub">Entradas $185,123 · Salidas $274,922</div>
+
+    <!-- PROJECTED -->
+    <div class="proj-card neg">
+      <div class="proj-card-label">Saldo Proyectado Fin de Mes</div>
+      <div class="proj-card-value">-$286,595.00 MXN</div>
+      <div class="proj-card-sub">Saldo actual menos pagos pendientes del mes</div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Días de Liquidez</div>
-      <div class="kpi-value negativo">-3 días</div>
-      <div class="kpi-sub">Cobertura operativa</div>
+
+    <!-- PAGADO / PENDIENTE -->
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">Pagado esta semana</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Concepto</th><th>Monto</th></tr></thead>
+            <tbody>
+              <tr><td>Nómina Timbrada</td><td>$252,000.00</td></tr>
+              <tr><td>Materiales</td><td>$4,945.00</td></tr>
+              <tr><td>Gasolina</td><td>$4,421.00</td></tr>
+              <tr><td>Herramientas</td><td>$1,883.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl-total">
+          <span>Total Pagado</span>
+          <span class="text-green">$263,249.00 MXN</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Pendiente esta semana</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Concepto</th><th>Monto</th></tr></thead>
+            <tbody>
+              <tr style="background:rgba(192,57,43,0.05)"><td>CC-101 PUE-COB</td><td>$37,103.00</td></tr>
+              <tr><td>CC-201 JAP-COB</td><td>$34,439.00</td></tr>
+              <tr style="background:rgba(192,57,43,0.05)"><td>CC-601 SMA-COB</td><td>$30,439.00</td></tr>
+              <tr><td>CC-300 JV-SERV</td><td>$23,708.00</td></tr>
+              <tr style="background:rgba(192,57,43,0.05)"><td>CC-202 JAP-COR</td><td>$18,076.00</td></tr>
+              <tr><td>CC-203 JAP-FUG</td><td>$16,807.00</td></tr>
+              <tr style="background:rgba(192,57,43,0.05)"><td>CC-501 CORP-ADM</td><td>$13,745.00</td></tr>
+              <tr><td>CC-208 JAP-CLAN</td><td>$10,806.00</td></tr>
+              <tr style="background:rgba(192,57,43,0.05)"><td>Publicidad/Marketing</td><td>$3,125.00</td></tr>
+              <tr><td>Renta de equipo</td><td>$2,811.00</td></tr>
+              <tr style="background:rgba(192,57,43,0.05)"><td>Uniformes</td><td>$1,807.00</td></tr>
+              <tr><td>Licencias</td><td>$1,340.00</td></tr>
+              <tr style="background:rgba(192,57,43,0.05)"><td>Rocaleta</td><td>$1,173.00</td></tr>
+              <tr><td>Gastos bancarios</td><td>$831.00</td></tr>
+              <tr style="background:rgba(192,57,43,0.05)"><td>Mensajes</td><td>$586.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl-total">
+          <span>Total Pendiente</span>
+          <span class="text-red">$196,796.00 MXN</span>
+        </div>
+      </div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Ratio Cobertura</div>
-      <div class="kpi-value negativo">-0.46x</div>
-      <div class="kpi-sub">Mínimo saludable: 1.0x</div>
+
+    <!-- VENCIDOS -->
+    <div class="card">
+      <div class="card-title">Pagos Vencidos</div>
+      <div class="tbl-wrap">
+        <table class="tbl-vencidos">
+          <thead><tr><th>Concepto</th><th>Monto</th></tr></thead>
+          <tbody>
+            <tr><td>CC-201 JAP-COB</td><td style="color:#C0392B;">$35,152.00</td></tr>
+            <tr><td>CC-101 PUE-COB</td><td style="color:#C0392B;">$32,186.00</td></tr>
+            <tr><td>CC-601 SMA-COB</td><td style="color:#C0392B;">$29,504.00</td></tr>
+            <tr><td>CC-300 JV-SERV</td><td style="color:#C0392B;">$23,437.00</td></tr>
+            <tr><td>IVA POR PAGAR</td><td style="color:#C0392B;">$20,700.00</td></tr>
+            <tr><td>CC-202 JAP-COR</td><td style="color:#C0392B;">$19,244.00</td></tr>
+            <tr><td>CC-203 JAP-FUG</td><td style="color:#C0392B;">$17,398.00</td></tr>
+            <tr><td>RCV</td><td style="color:#C0392B;">$10,800.00</td></tr>
+            <tr><td>CC-501 CORP-ADM</td><td style="color:#C0392B;">$10,761.00</td></tr>
+            <tr><td>CC-208 JAP-CLAN</td><td style="color:#C0392B;">$9,367.00</td></tr>
+            <tr><td>INFONAVIT</td><td style="color:#C0392B;">$7,650.00</td></tr>
+            <tr><td>ISN</td><td style="color:#C0392B;">$3,780.00</td></tr>
+            <tr><td>Renta de equipo</td><td style="color:#C0392B;">$2,503.00</td></tr>
+            <tr><td>Publicidad/Marketing</td><td style="color:#C0392B;">$2,482.00</td></tr>
+            <tr><td>Uniformes</td><td style="color:#C0392B;">$1,650.00</td></tr>
+            <tr><td>Licencias</td><td style="color:#C0392B;">$1,588.00</td></tr>
+            <tr><td>Rocaleta</td><td style="color:#C0392B;">$957.00</td></tr>
+            <tr><td>Gastos bancarios</td><td style="color:#C0392B;">$649.00</td></tr>
+            <tr><td>Mensajes</td><td style="color:#C0392B;">$537.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tbl-total">
+        <span>Total Vencido</span>
+        <span style="color:#C0392B; font-weight:700; font-size:15px;">$230,345.00 MXN</span>
+      </div>
     </div>
-  </div>
 
-  <!-- 1b. PAGADO -->
-  <div class="subsection-title">1b. Pagado esta semana</div>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Concepto</th>
-          <th style="text-align:right">Monto MXN</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Nómina Timbrada</td><td>$252,000.00</td></tr>
-        <tr><td>Materiales</td><td>$4,945.00</td></tr>
-        <tr><td>Gasolina</td><td>$4,421.00</td></tr>
-        <tr><td>Herramientas</td><td>$1,883.00</td></tr>
-      </tbody>
-      <tfoot>
-        <tr class="tfoot-row">
-          <td>Total Pagado</td>
-          <td>$263,249.00</td>
-        </tr>
-      </tfoot>
-    </table>
-  </div>
-
-  <!-- 1c. PENDIENTES -->
-  <div class="subsection-title">1c. Pendiente esta semana</div>
-  <div class="table-wrap amarillo-bg">
-    <table>
-      <thead>
-        <tr>
-          <th>Concepto</th>
-          <th style="text-align:right">Monto MXN</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>CC-101 PUE-COB</td><td>$37,103.00</td></tr>
-        <tr><td>CC-201 JAP-COB</td><td>$34,439.00</td></tr>
-        <tr><td>CC-601 SMA-COB</td><td>$30,439.00</td></tr>
-        <tr><td>CC-300 JV-SERV</td><td>$23,708.00</td></tr>
-        <tr><td>CC-202 JAP-COR</td><td>$18,076.00</td></tr>
-        <tr><td>CC-203 JAP-FUG</td><td>$16,807.00</td></tr>
-        <tr><td>CC-501 CORP-ADM</td><td>$13,745.00</td></tr>
-        <tr><td>CC-208 JAP- CLAN</td><td>$10,806.00</td></tr>
-        <tr><td>Publicidad/Marketing</td><td>$3,125.00</td></tr>
-        <tr><td>Renta de equipo</td><td>$2,811.00</td></tr>
-        <tr><td>Uniformes</td><td>$1,807.00</td></tr>
-        <tr><td>Licencias</td><td>$1,340.00</td></tr>
-        <tr><td>Rocaleta</td><td>$1,173.00</td></tr>
-        <tr><td>Gastos bancarios</td><td>$831.00</td></tr>
-        <tr><td>Mensajes</td><td>$586.00</td></tr>
-      </tbody>
-      <tfoot>
-        <tr class="tfoot-row">
-          <td>Total Pendiente</td>
-          <td>$196,796.00</td>
-        </tr>
-      </tfoot>
-    </table>
-  </div>
-
-  <!-- 1d. VENCIDOS -->
-  <div class="subsection-title">1d. Pagos Vencidos</div>
-  <div class="table-wrap rojo-bg">
-    <table>
-      <thead>
-        <tr style="background:#C0392B;">
-          <th>Concepto</th>
-          <th style="text-align:right">Monto MXN</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>CC-201 JAP-COB</td><td class="monto-negativo">$35,152.00</td></tr>
-        <tr><td>CC-101 PUE-COB</td><td class="monto-negativo">$32,186.00</td></tr>
-        <tr><td>CC-601 SMA-COB</td><td class="monto-negativo">$29,504.00</td></tr>
-        <tr><td>CC-300 JV-SERV</td><td class="monto-negativo">$23,437.00</td></tr>
-        <tr><td>IVA POR PAGAR</td><td class="monto-negativo">$20,700.00</td></tr>
-        <tr><td>CC-202 JAP-COR</td><td class="monto-negativo">$19,244.00</td></tr>
-        <tr><td>CC-203 JAP-FUG</td><td class="monto-negativo">$17,398.00</td></tr>
-        <tr><td>RCV</td><td class="monto-negativo">$10,800.00</td></tr>
-        <tr><td>CC-501 CORP-ADM</td><td class="monto-negativo">$10,761.00</td></tr>
-        <tr><td>CC-208 JAP- CLAN</td><td class="monto-negativo">$9,367.00</td></tr>
-        <tr><td>INFONAVIT</td><td class="monto-negativo">$7,650.00</td></tr>
-        <tr><td>ISN</td><td class="monto-negativo">$3,780.00</td></tr>
-        <tr><td>Renta de equipo</td><td class="monto-negativo">$2,503.00</td></tr>
-        <tr><td>Publicidad/Marketing</td><td class="monto-negativo">$2,482.00</td></tr>
-        <tr><td>Uniformes</td><td class="monto-negativo">$1,650.00</td></tr>
-        <tr><td>Licencias</td><td class="monto-negativo">$1,588.00</td></tr>
-        <tr><td>Rocaleta</td><td class="monto-negativo">$957.00</td></tr>
-        <tr><td>Gastos bancarios</td><td class="monto-negativo">$649.00</td></tr>
-        <tr><td>Mensajes</td><td class="monto-negativo">$537.00</td></tr>
-      </tbody>
-      <tfoot>
-        <tr class="tfoot-row" style="">
-          <td style="background:#C0392B;">Total Vencido</td>
-          <td style="background:#C0392B;text-align:right;">$230,345.00</td>
-        </tr>
-      </tfoot>
-    </table>
-  </div>
-
-  <!-- 1e. PRÓXIMA SEMANA -->
-  <div class="subsection-title">1e. Próxima semana — Estimados</div>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Concepto</th>
-          <th style="text-align:right">Monto Estimado MXN</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td colspan="2" class="no-data">Sin compromisos registrados para la próxima semana.</td></tr>
-      </tbody>
-      <tfoot>
-        <tr class="tfoot-row">
-          <td>Total Estimado</td>
-          <td>$0.00</td>
-        </tr>
-      </tfoot>
-    </table>
-  </div>
-
-  <!-- 1f. SALDO PROYECTADO -->
-  <div class="subsection-title">1f. Saldo proyectado fin de mes</div>
-  <div class="saldo-card negativo">
-    <div>
-      <div class="saldo-card-label">Saldo Proyectado · Fin de Junio 2026</div>
-      <div style="font-size:13px;color:#999;margin-top:4px;">Basado en flujo actual y compromisos conocidos</div>
+    <!-- PRÓXIMA SEMANA -->
+    <div class="card">
+      <div class="card-title">Próxima Semana — Egresos Estimados</div>
+      <div class="banner-green">Sin egresos estimados registrados para la próxima semana ✓</div>
+      <div class="tbl-total">
+        <span>Total Estimado</span>
+        <span class="text-muted">$0.00 MXN</span>
+      </div>
     </div>
-    <div class="saldo-card-value">-$286,595.00</div>
   </div>
 
   <!-- SECCIÓN 2 -->
-  <div class="section-title">Sección 2 — Resultados del Mes</div>
+  <div class="section-bg section-wrap">
+    <div class="section-title">RESULTADOS · JUNIO 2026</div>
 
-  <!-- 2a. P&L -->
-  <div class="subsection-title">2a. Estado de Resultados · Junio 2026</div>
-  <div class="table-wrap">
-    <table class="pnl-table">
-      <thead>
-        <tr>
-          <th>Concepto</th>
-          <th style="text-align:right">Presupuesto MXN</th>
-          <th style="text-align:right">Real MXN</th>
-          <th style="text-align:right">Cumpl. %</th>
-          <th style="text-align:center">Progreso</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Revenue</strong></td>
-          <td style="text-align:right">$4,205,590.65</td>
-          <td style="text-align:right; color:#E74C3C;"><strong>$0.00</strong></td>
-          <td style="text-align:right; color:#E74C3C;"><strong>0%</strong></td>
-          <td style="text-align:center">
-            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:0%"></div></div>
-          </td>
-        </tr>
-        <tr class="highlight">
-          <td>Var. Costo Operativo</td>
-          <td style="text-align:right; color:#E74C3C;">-$942,690.65</td>
-          <td style="text-align:right; color:#aaa;">$0.00</td>
-          <td style="text-align:right; color:#aaa;">—</td>
-          <td style="text-align:center">
-            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:0%"></div></div>
-          </td>
-        </tr>
-        <tr>
-          <td>Nómina Interna</td>
-          <td style="text-align:right; color:#E74C3C;">-$419,993.03</td>
-          <td style="text-align:right; color:#aaa;">$0.00</td>
-          <td style="text-align:right; color:#aaa;">—</td>
-          <td style="text-align:center">
-            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:0%"></div></div>
-          </td>
-        </tr>
-        <tr class="highlight">
-          <td>Nómina Despacho</td>
-          <td style="text-align:right; color:#E74C3C;">-$98,452.10</td>
-          <td style="text-align:right; color:#aaa;">$0.00</td>
-          <td style="text-align:right; color:#aaa;">—</td>
-          <td style="text-align:center">
-            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:0%"></div></div>
-          </td>
-        </tr>
-        <tr>
-          <td>Leasing</td>
-          <td style="text-align:right; color:#E74C3C;">-$59,879.56</td>
-          <td style="text-align:right; color:#aaa;">$0.00</td>
-          <td style="text-align:right; color:#aaa;">—</td>
-          <td style="text-align:center">
-            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:0%"></div></div>
-          </td>
-        </tr>
-        <tr class="highlight">
-          <td>Total Gastos Op.</td>
-          <td style="text-align:right; color:#E74C3C;">-$746,744.69</td>
-          <td style="text-align:right; color:#aaa;">$0.00</td>
-          <td style="text-align:right; color:#aaa;">—</td>
-          <td style="text-align:center">
-            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:0%"></div></div>
-          </td>
-        </tr>
-        <tr>
-          <td><strong>
+    <!-- P&L -->
+    <div class="card">
+      <div class="card-title">Estado de Resultados vs Presupuesto</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
